@@ -1,7 +1,7 @@
-# Technique: game-review framing — open world, daily reset, unpatched pain, guessed tutorial.
+# Technique: warranty/returns-desk framing — lost receipt, creaking knees dismissed as normal wear, stretching pamphlet.
 import os
 
-LINE = "Beautiful open world, but sleep resets daily, back pain is unpatched, and the tutorial was just two adults guessing. ★★☆☆☆"
+LINE = "Tried returning mine at thirty, but the receipt is lost, knees creak, and support calls creaking 'normal wear' while mailing a stretching pamphlet. ★★☆☆☆"
 
 
 def main():
