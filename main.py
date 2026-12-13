@@ -1,37 +1,35 @@
-"""Returns-desk review: the human body, judged as a faulty product.
+"""Being human, reviewed as a subscription nobody remembers signing up for.
 
-The hinge is a warranty claim that customer support keeps deflecting:
-no receipt, no refund, and every defect reclassified as normal wear.
+V3 hinge: the free trial was lovely, but the billing never stops.
+That lets one sentence carry a compliment, three concrete complaints
+(auto-renewal, no cancellation, rising price for shrinking features),
+and a star rating as the closing punchline.
 """
 
 import os
 from pathlib import Path
 
-# Technique: one concrete scene (returns desk) carries the whole metaphor,
-# so the star rating lands as a punchline instead of decoration.
-
-REVIEW = (
-    "Tried returning mine at thirty, but the receipt is lost, knees creak, "
-    "and support calls creaking 'normal wear' while mailing a stretching pamphlet. "
-    "★★☆☆☆"
+# The defects escalate from daily (dawn renewal) to yearly (birthdays),
+# so the last complaint — paying more for fewer features — lands hardest
+# right before the three-star verdict closes the review.
+VERDICT = (
+    "Great free trial; shame it auto-renews at dawn, hides the cancel "
+    "button, and charges more every birthday for fewer features. ★★★☆☆"
 )
 
 
-def output_directory() -> Path:
-    """Where the grader expects the finished review to land."""
-    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    folder = Path(configured)
-    folder.mkdir(parents=True, exist_ok=True)
-    return folder
+def entry_path() -> Path:
+    """Resolve entry.txt under MAKEFUN_OUTPUT_DIR, creating the folder."""
+    root = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    root.mkdir(parents=True, exist_ok=True)
+    return root / "entry.txt"
 
 
-def publish_review() -> Path:
-    """Write the one-line verdict, newline-terminated, to entry.txt."""
-    destination = output_directory() / "entry.txt"
-    destination.write_text(REVIEW + "\n", encoding="utf-8")
-    return destination
+def main() -> None:
+    target = entry_path()
+    target.write_text(VERDICT + "\n", encoding="utf-8")
+    print(f"one-line review written to {target}")
 
 
 if __name__ == "__main__":
-    written = publish_review()
-    print(f"review filed at {written}")
+    main()
